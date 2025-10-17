@@ -1,417 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Awajiikatelem Felix — Portfolio</title>
-    <meta
-      name="description"
-      content="Portfolio of Awajiikatelem Felix — UI/UX Designer & Frontend Developer."
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
-      rel="stylesheet"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awajiikatelem Felix | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6a11cb;
+      --secondary: #2575fc;
+      --text: #fff;
+      --dark: #0f1020;
+      --glass: rgba(255, 255, 255, 0.08);
+      --radius: 18px;
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 10%;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .logo { font-weight: 700; font-size: 1.3rem; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #ffdf6c;
+    }
+    section {
+      padding: 80px 10%;
+    }
+    .hero {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 50px;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    .hero-text p {
+      max-width: 500px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+    }
+    .hero-text .btns {
+      margin-top: 20px;
+      display: flex; gap: 12px;
+    }
+    .btn {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: #fff;
+      color: #333;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #ffdf6c;
+    }
+    .hero img {
+      width: 300px; border-radius: var(--radius);
+      border: 4px solid rgba(255,255,255,0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .about, .skills, .projects, .contact {
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      margin-bottom: 50px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    .about h2, .skills h2, .projects h2, .contact h2 {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+    .skills-list {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .skill {
+      background: rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .project {
+      background: rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 16px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .project:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.12);
+    }
+    .project img {
+      width: 100%; border-radius: 10px; margin-bottom: 10px;
+    }
+    .contact form {
+      display: flex; flex-direction: column; gap: 15px;
+      max-width: 450px;
+    }
+    input, textarea {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+    input[type="submit"] {
+      background: #fff;
+      color: #333;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    input[type="submit"]:hover {
+      background: #ffdf6c;
+    }
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px){
+      header { flex-direction: column; gap: 10px; }
+      .hero { flex-direction: column; text-align: center; }
+      .hero img { width: 220px; }
+      nav a { margin: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Awajiikatelem Felix</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-    <style>
-      :root {
-        --bg-from: #5b21b6;
-        --bg-to: #8b5cf6;
-        --card: rgba(255, 255, 255, 0.08);
-        --glass: rgba(255, 255, 255, 0.06);
-        --accent: #fff;
-        --muted: rgba(255, 255, 255, 0.8);
-        --radius: 14px;
-        --blur: 12px;
-        font-family: "Inter", sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        min-height: 100vh;
-        background: linear-gradient(135deg, var(--bg-from), var(--bg-to));
-        color: var(--accent);
-        display: flex;
-        justify-content: center;
-        padding: 36px 18px;
-      }
-      .container {
-        width: 100%;
-        max-width: 1100px;
-        background: rgba(255, 255, 255, 0.03);
-        border-radius: 20px;
-        padding: 28px;
-        box-shadow: 0 10px 30px rgba(11, 7, 25, 0.4);
-        backdrop-filter: blur(8px);
-      }
-      header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 20px;
-      }
-      .brand {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-      }
-      .avatar {
-        width: 64px;
-        height: 64px;
-        border-radius: 14px;
-        overflow: hidden;
-        background: rgba(255, 255, 255, 0.1);
-      }
-      .avatar img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      h1 {
-        font-size: 1.1rem;
-      }
-      .role {
-        font-size: 0.86rem;
-        color: var(--muted);
-      }
-      nav.desktop {
-        display: flex;
-        gap: 14px;
-      }
-      a.link {
-        text-decoration: none;
-        color: var(--accent);
-        font-weight: 600;
-        padding: 8px 12px;
-        border-radius: 10px;
-      }
-      a.link:hover {
-        background: rgba(255, 255, 255, 0.1);
-      }
-      main {
-        display: grid;
-        grid-template-columns: 1fr 340px;
-        gap: 20px;
-      }
-      .panel {
-        background: var(--card);
-        padding: 18px;
-        border-radius: var(--radius);
-      }
-      .hero h2 {
-        margin-bottom: 8px;
-        font-size: 1.6rem;
-      }
-      .hero p {
-        color: var(--muted);
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .chip {
-        padding: 8px 10px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.08);
-        font-size: 0.88rem;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 14px;
-        border-radius: 12px;
-        font-weight: 700;
-        text-decoration: none;
-        background: rgba(255, 255, 255, 0.1);
-        color: var(--accent);
-        margin-top: 10px;
-      }
-      .btn:hover {
-        background: rgba(255, 255, 255, 0.2);
-      }
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 14px;
-        margin-top: 12px;
-      }
-      .project-card {
-        background: rgba(255, 255, 255, 0.04);
-        padding: 12px;
-        border-radius: 12px;
-        cursor: pointer;
-        transition: transform 0.2s;
-      }
-      .project-card:hover {
-        transform: translateY(-5px);
-      }
-      .project-card img {
-        width: 100%;
-        border-radius: 10px;
-        margin-bottom: 8px;
-      }
-      .sidebar {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-      .info {
-        background: var(--glass);
-        padding: 14px;
-        border-radius: 12px;
-      }
-      footer {
-        text-align: center;
-        margin-top: 14px;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.88rem;
-      }
-      /* modal */
-      .modal-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.6);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 50;
-      }
-      .modal {
-        background: rgba(20, 15, 40, 0.95);
-        padding: 20px;
-        border-radius: 14px;
-        max-width: 800px;
-        width: 90%;
-      }
-      .modal img {
-        width: 100%;
-        border-radius: 12px;
-        margin-top: 12px;
-      }
-      .close-btn {
-        background: transparent;
-        border: 0;
-        color: var(--muted);
-        font-size: 18px;
-        cursor: pointer;
-      }
-      @media (max-width: 900px) {
-        main {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="container">
-      <header>
-        <div class="brand">
-          <div class="avatar">
-            <img
-              src="mm.jpg"
-              alt="Awajiikatelem Felix"
-              onerror="this.src='https://via.placeholder.com/200x200.png?text=Profile'"
-            />
-          </div>
-          <div>
-            <h1>Awajiikatelem Felix</h1>
-            <div class="role">UI/UX Designer & Frontend Developer</div>
-          </div>
-        </div>
-        <nav class="desktop">
-          <a class="link" href="#about">About</a>
-          <a class="link" href="#projects">Projects</a>
-          <a class="link" href="#contact">Contact</a>
-        </nav>
-      </header>
-
-      <main>
-        <section>
-          <div class="panel hero">
-            <h2>Hi, I'm Awajiikatelem 👋</h2>
-            <p>
-              Passionate about crafting intuitive user experiences and building
-              responsive webpages using modern technologies. I turn ideas into
-              engaging digital products.
-            </p>
-            <div class="chips">
-              <span class="chip">Figma</span>
-              <span class="chip">User Research</span>
-              <span class="chip">Prototyping</span>
-              <span class="chip">HTML</span>
-              <span class="chip">CSS</span>
-              <span class="chip">JavaScript</span>
-            </div>
-            <a href="#contact" class="btn">Hire Me</a>
-          </div>
-
-          <div class="panel" id="about" style="margin-top: 16px">
-            <h3>About</h3>
-            <p style="color: var(--muted); margin-top: 8px">
-              I'm a UI/UX designer and frontend developer from Rivers State,
-              Nigeria. I focus on delivering intuitive, accessible, and visually
-              appealing interfaces.
-            </p>
-          </div>
-
-          <div class="panel" id="projects" style="margin-top: 16px">
-            <h3>Selected Projects</h3>
-            <div class="projects-grid">
-              <!-- HNG Landing Page -->
-              <div
-                class="project-card"
-                data-title="HNG Landing Page"
-                data-desc="A responsive landing page for the HNG Internship program, focusing on clarity, accessibility, and conversion-driven layout."
-                data-link="https://www.figma.com/design/8yPJoUqPpQihhpvaHvhr46/HNG-Landing-Page?node-id=0-1&t=DSpw0W6fAll4IvrJ-1"
-                data-image="Webpage.png"
-              >
-                <img src="Webpage.png" alt="HNG Landing Page preview" />
-                <h4>HNG Landing Page</h4>
-                <p class="tiny">Role: UI/UX Designer | Tools: Figma</p>
-              </div>
-
-              <!-- Travel Booking App -->
-              <div
-                class="project-card"
-                data-title="Travel Booking App"
-                data-desc="High-fidelity travel booking app UI — onboarding, search, booking flow, and calendar integration."
-                data-link=" https://www.figma.com/design/oEZ3tCMquz7uAXLDG5yPEZ/Booking-app?node-id=0-1&t=LQVxfvEvoz2vHYJT-1"
-                data-image="Hotel.png "
-              >
-                <img
-                  src="Hotel.png"
-                  alt="Travel Booking App preview"
-                />
-                <h4>Travel Booking App</h4>
-                <p class="tiny">Design + Prototype</p>
-              </div>
-
-              <!-- UI/UX Learning Website -->
-              <div
-                class="project-card"
-                data-title="UI/UX Learning Website"
-                data-desc="Interactive learning platform with course dashboards, progress tracking, and course detail pages."
-                data-image="bb.png "
-              >
-                <img
-                  src="bb.png"
-                  alt="UI/UX Learning Website preview"
-                />
-                <h4>UI/UX Learning Website</h4>
-                <p class="tiny">Role: UI/UX Designer | Tools: Figma</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <aside class="sidebar" id="contact">
-          <div class="info">
-            <h3>Contact</h3>
-            <p>
-              Email:
-              <a
-                href="mailto:awajiikatelemfelix@gmail.com"
-                style="color: var(--accent)"
-                >awajiikatelemfelix@gmail.com</a
-              >
-            </p>
-            <p>Location: Rivers State, Nigeria</p>
-            <p>
-              LinkedIn: <a href="#" style="color: var(--accent)">https://www.linkedin.com/in/awajiikatelem-felix-410b4b377/</a>
-            </p>
-            <p>Twitter: <a href="#" style="color: var(--accent)">https://x.com/Awajiikate41092</a></p>
-          </div>
-
-  
-            <div class="info">
-  <h3>Hire Me</h3>
-  <p>Available for freelance and full-time opportunities. I design with empathy and build with clean, maintainable code.</p>
-  <a href="mailto:awajiikatelemfelix@gmail.com?subject=Hiring%20Awajiikatelem%20Felix" class="btn">Get in Touch</a>
-  <a href="Awajiikatelem_Felix_1760204077.pdf" download class="btn">Download CV</a>
-  
-</div>
-<footer>© <span id="year"></span> Awajiikatelem Felix</footer>
-          </div>
-
-          
-        </aside>
-      </main>
-
-      <!-- Modal -->
-      <div class="modal-backdrop" id="modalBackdrop">
-        <div class="modal">
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-            "
-          >
-            <h3 id="modalTitle"></h3>
-            <button class="close-btn" id="modalClose">✕</button>
-          </div>
-          <p id="modalDesc" style="color: var(--muted); margin-top: 8px"></p>
-          <a
-            href="#"
-            id="viewLive"
-            class="btn"
-            target="_blank"
-            style="display: none; margin-top: 12px"
-            >View Design</a
-          >
-        </div>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Hello, I’m Awajiikatelem 👋</h1>
+      <p>UI/UX Designer and Frontend Developer passionate about crafting smooth, intuitive, and visually striking digital experiences.</p>
+      <div class="btns">
+        <a href="Awajiikatelem_Felix_1760204077.pdf" download class="btn">Download CV</a>
+        <a href="#contact" class="btn">Hire Me</a>
       </div>
     </div>
+    <img src="mm.jpg" alt="Awajiikatelem Felix" onerror="this.src='https://via.placeholder.com/300x300.png?text=Profile'">
+  </section>
 
-    <script>
-      (function () {
-        const modalBackdrop = document.getElementById("modalBackdrop");
-        const modalTitle = document.getElementById("modalTitle");
-        const modalDesc = document.getElementById("modalDesc");
-        const modalClose = document.getElementById("modalClose");
-        const viewLive = document.getElementById("viewLive");
-        const year = document.getElementById("year");
-        year.textContent = new Date().getFullYear();
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>I’m a creative problem-solver who enjoys designing engaging and accessible user experiences. I specialize in UI/UX design and front-end development, bridging design and functionality to create seamless digital products.</p>
+  </section>
 
-        const cards = document.querySelectorAll(".project-card");
-        cards.forEach((card) => {
-          card.addEventListener("click", () => openModal(card));
-        });
+  <section class="skills" id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <span class="skill">UI/UX Design</span>
+      <span class="skill">Figma</span>
+      <span class="skill">Prototyping</span>
+      <span class="skill">User Research</span>
+      <span class="skill">HTML</span>
+      <span class="skill">CSS</span>
+      <span class="skill">JavaScript</span>
+    </div>
+  </section>
 
-        function openModal(card) {
-          modalTitle.textContent = card.dataset.title;
-          modalDesc.textContent = card.dataset.desc;
-          const link = card.dataset.link || "#";
-          viewLive.href = link;
-          viewLive.style.display = link !== "#" ? "inline-flex" : "none";
+  <section class="projects" id="projects">
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project" onclick="window.open('https://www.figma.com/design/8yPJoUqPpQihhpvaHvhr46/HNG-Landing-Page','_blank')">
+        <img src="Webpage.png" alt="HNG Landing Page">
+        <h3>HNG Landing Page</h3>
+        <p>Responsive landing page for the HNG Internship program focused on clarity and modern design.</p>
+      </div>
+      <div class="project">
+        <img src="onboarding 8.png" alt="Travel Booking App">
+        <h3>Travel Booking App</h3>
+        <p>High-fidelity travel booking app UI with smooth navigation, booking flow, and calendar features.</p>
+      </div>
+      <div class="project">
+        <img src="bb.png" alt="Learning Website">
+        <h3>UI/UX Learning Platform</h3>
+        <p>An interactive learning dashboard for UI/UX students with progress tracking and lessons interface.</p>
+      </div>
+    </div>
+  </section>
 
-          const existingImg = modalBackdrop.querySelector("img#modalPreview");
-          if (existingImg) existingImg.remove();
-          if (card.dataset.image) {
-            const img = document.createElement("img");
-            img.src = card.dataset.image;
-            img.alt = card.dataset.title + " preview";
-            img.id = "modalPreview";
-            modalDesc.insertAdjacentElement("afterend", img);
-          }
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <input type="submit" value="Send Message">
+    </form>
+  </section>
 
-          modalBackdrop.style.display = "flex";
-        }
-        modalClose.addEventListener(
-          "click",
-          () => (modalBackdrop.style.display = "none")
-        );
-        modalBackdrop.addEventListener("click", (e) => {
-          if (e.target === modalBackdrop) modalBackdrop.style.display = "none";
-        });
-      })();
-    </script>
-  </body>
+  <footer>
+    © <span id="year"></span> Awajiikatelem Felix — All Rights Reserved
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
 </html>
